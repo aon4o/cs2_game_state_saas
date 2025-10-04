@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\CSToken;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,12 +13,27 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $admin = User::factory()->withoutTwoFactor()->create([
+            'name' => 'Super Admin',
+            'username' => 'admin',
+            'email' => 'admin@cs.bg',
+            'is_admin' => true,
+            'password' => 'password',
+        ]);
 
-        User::factory()->create([
+        $client = User::factory()->withoutTwoFactor()->create([
             'name' => 'Test User',
-            'username' => 'testuser',
-            'email' => 'test@example.com',
+            'username' => 'test',
+            'email' => 'test@cs.bg',
+            'password' => 'password',
+        ]);
+
+        CSToken::factory()->create([
+            'user_id' => $admin->id,
+        ]);
+
+        CSToken::factory()->create([
+            'user_id' => $client->id,
         ]);
     }
 }

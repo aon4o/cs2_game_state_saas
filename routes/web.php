@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\CSTokenController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', fn () => Inertia::render('Welcome'))->name('home');
-
-Route::get('dashboard', fn () => Inertia::render('Dashboard'))->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/', WelcomeController::class)->name('home');
+Route::get('dashboard', DashboardController::class)->name('dashboard');
+Route::resource('cs_tokens', CSTokenController::class);
 
 $web_dir = File::allFiles(__DIR__ . '/web');
 

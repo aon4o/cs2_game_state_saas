@@ -8,8 +8,10 @@ declare(strict_types=1);
 function routing(): array
 {
     return [
-        'web' => __DIR__ . '/../routes/web.php',
-        'commands' => __DIR__ . '/../routes/console.php',
+        'web' => base_path('routes/web.php'),
+        'api' => base_path('routes/api.php'),
+        'channels' => base_path('routes/channels.php'),
+        'commands' => base_path('routes/console.php'),
         'health' => '/up',
     ];
 }

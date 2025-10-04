@@ -9,6 +9,7 @@ TODO
 ## Table of Contents
 
 - [Technologies](#technologies)
+- [Links](#links)
 - [Installation](#installation)
 - [Testing](#testing)
 
@@ -17,6 +18,11 @@ TODO
 - [PHP 8.4](https://www.php.net/)
 - [Laravel 12.x](https://laravel.com/)
 - [Vue 3.x](https://vuejs.org/)
+
+## Links
+
+- [CS2 Game State Integration Docs](https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive_Game_State_Integration)
+- [Data Types](https://github.com/Morabotti/csgo-gsi-types/blob/master/index.d.ts)
 
 ## Installation
 
