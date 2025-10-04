@@ -13,6 +13,7 @@ class AuthHelper
      * @param  string  $username
      * @param  string  $email
      * @param  string|null  $password
+     * @param  array  $social_auth
      *
      * @return User
      */
