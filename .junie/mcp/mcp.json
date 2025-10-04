@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/usr/bin/php8.4",
+            "args": [
+                "/home/alex/Projects/cs2_game_state_saas/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
