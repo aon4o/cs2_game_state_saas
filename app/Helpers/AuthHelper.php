@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Helpers;
+
+use App\Models\User;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Http\RedirectResponse;
+
+class AuthHelper
+{
+    /**
+     * @param  string  $name
+     * @param  string  $username
+     * @param  string  $email
+     * @param  string  $password
+     *
+     * @return User
+     */
+    public static function register(string $name, string $username, string $email, string $password): User
+    {
+        $user = User::create(compact('name', 'username', 'email', 'password'));
+
+        event(new Registered($user));
+
+        return $user;
+    }
+
+    public static function login(User $user): RedirectResponse
+    {
+        auth()->login($user, request()->boolean('remember'));
+
+        session()->regenerate();
+
+        return redirect()->intended(route('dashboard', absolute: false));
+    }
+
+    public static function logout(): RedirectResponse
+    {
+        auth()->logout();
+
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+
+        return redirect('/');
+    }
+}

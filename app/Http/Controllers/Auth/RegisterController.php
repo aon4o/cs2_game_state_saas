@@ -2,12 +2,9 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Helpers\AuthHelper;
 use App\Http\Requests\Auth\RegisterRequest;
-use App\Models\User;
-use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -29,14 +26,8 @@ class RegisterController
      */
     public function store(RegisterRequest $request): RedirectResponse
     {
-        $user = User::create($request->validated());
+        $user = AuthHelper::register(...$request->validated());
 
-        event(new Registered($user));
-
-        Auth::login($user);
-
-        $request->session()->regenerate();
-
-        return to_route('dashboard');
+        return AuthHelper::login($user);
     }
 }
