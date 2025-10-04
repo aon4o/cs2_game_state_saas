@@ -12,13 +12,18 @@ class AuthHelper
      * @param  string  $name
      * @param  string  $username
      * @param  string  $email
-     * @param  string  $password
+     * @param  string|null  $password
      *
      * @return User
      */
-    public static function register(string $name, string $username, string $email, string $password): User
-    {
-        $user = User::create(compact('name', 'username', 'email', 'password'));
+    public static function register(
+        string $name,
+        string $username,
+        string $email,
+        string|null $password = null,
+        array $social_auth = [],
+    ): User {
+        $user = User::create(compact('name', 'username', 'email', 'password', 'social_auth'));
 
         event(new Registered($user));
 
