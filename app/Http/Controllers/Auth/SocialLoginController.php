@@ -17,7 +17,32 @@ class SocialLoginController
         return Socialite::driver('discord')->redirect();
     }
 
-    public function discordCallback(): RedirectResponse {}
+    public function discordCallback(): RedirectResponse
+    {
+        $discord_user = Socialite::driver('discord')->user();
+
+        // TODO: Try to get verified status from Discord API
+        $client = User::where('social_auth->discord', $discord_user->getId())->first();
+
+        if (! $client) {
+            $client = User::where('email', $discord_user->getEmail())->first();
+
+            $client?->update([
+                'social_auth' => ['discord' => $discord_user->getId()],
+            ]);
+        }
+
+        if (! $client) {
+            $client = AuthHelper::register(
+                $discord_user->getName(),
+                $discord_user->getNickname(),
+                $discord_user->getEmail(),
+                social_auth: ['discord' => $discord_user->getId()],
+            );
+        }
+
+        return AuthHelper::login($client);
+    }
 
     public function googleLogin(): RedirectResponse
     {
@@ -66,12 +91,62 @@ class SocialLoginController
         return Socialite::driver('steam')->redirect();
     }
 
-    public function steamCallback(): RedirectResponse {}
+    public function steamCallback(): RedirectResponse
+    {
+        $steam_user = Socialite::driver('steam')->user();
+
+        // TODO: Try to get verified status from Steam API
+        $client = User::where('social_auth->steam', $steam_user->getId())->first();
+
+        if (! $client) {
+            $client = User::where('email', $steam_user->getEmail())->first();
+
+            $client?->update([
+                'social_auth' => ['steam' => $steam_user->getId()],
+            ]);
+        }
+
+        if (! $client) {
+            $client = AuthHelper::register(
+                $steam_user->getName(),
+                $steam_user->getNickname(),
+                $steam_user->getEmail(),
+                social_auth: ['steam' => $steam_user->getId()],
+            );
+        }
+
+        return AuthHelper::login($client);
+    }
 
     public function twitchLogin(): RedirectResponse
     {
         return Socialite::driver('twitch')->redirect();
     }
 
-    public function twitchCallback(): RedirectResponse {}
+    public function twitchCallback(): RedirectResponse
+    {
+        $twitch_user = Socialite::driver('twitch')->user();
+
+        // TODO: Try to get verified status from Twitch API
+        $client = User::where('social_auth->twitch', $twitch_user->getId())->first();
+
+        if (! $client) {
+            $client = User::where('email', $twitch_user->getEmail())->first();
+
+            $client?->update([
+                'social_auth' => ['twitch' => $twitch_user->getId()],
+            ]);
+        }
+
+        if (! $client) {
+            $client = AuthHelper::register(
+                $twitch_user->getName(),
+                $twitch_user->getNickname(),
+                $twitch_user->getEmail(),
+                social_auth: ['twitch' => $twitch_user->getId()],
+            );
+        }
+
+        return AuthHelper::login($client);
+    }
 }
