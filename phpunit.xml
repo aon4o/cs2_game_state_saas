@@ -5,6 +5,9 @@
          colors="true"
 >
     <testsuites>
+        <testsuite name="Architecture">
+            <directory>tests/Architecture</directory>
+        </testsuite>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
         </testsuite>
@@ -12,6 +15,15 @@
             <directory>tests/Feature</directory>
         </testsuite>
     </testsuites>
+    <coverage>
+        <report>
+            <cobertura outputFile="storage/tests/reports/coverage.cobertura.xml"/>
+            <html outputDirectory="storage/tests/reports/coverage"/>
+        </report>
+    </coverage>
+    <logging>
+        <junit outputFile="storage/tests/logging/junit.xml"/>
+    </logging>
     <source>
         <include>
             <directory>app</directory>
