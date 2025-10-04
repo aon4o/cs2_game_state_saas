@@ -29,7 +29,7 @@ alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
 1. Copy the file `.env.example` to `.env` and edit data inside: `cp .env.example .env`
 2. Install the required dependencies with composer: `composer install`
 3. Start the Laravel/Sail container: `sail up -d`
-4. Run the migrations and seed the tables via: `sail artisan migrate:fresh -s`
+4. Run the migrations and seed the tables via: `sail artisan migrate:fresh --seed`
 5. Install node modules: `npm install`
 6. Run `sail npm run dev` to compile all CSS and JS files
 
