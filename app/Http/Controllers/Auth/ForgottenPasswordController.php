@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Http\Requests\Auth\ForgottenPasswordRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -26,14 +27,10 @@ class ForgottenPasswordController
      *
      * @throws ValidationException
      */
-    public function store(Request $request): RedirectResponse
+    public function store(ForgottenPasswordRequest $request): RedirectResponse
     {
-        $request->validate([
-            'email' => 'required|email',
-        ]);
-
         Password::sendResetLink(
-            $request->only('email'),
+            $request->validated('email'),
         );
 
         return back()->with('status', __('A reset link will be sent if the account exists.'));
