@@ -30,9 +30,26 @@ const activeTokenId = ref<number | null>(props.cs_tokens?.[0]?.id ?? null);
 const manualToken = ref<string>('');
 const manualActiveToken = ref<null | { id: number; name: string; token: string; public: boolean }>(null);
 
+// Track which token was just copied to show feedback on the button
+const copiedTokenId = ref<number | null>(null);
+
 const setActive = (id: number) => {
     manualActiveToken.value = null; // switching to a saved token clears manual selection
     activeTokenId.value = id;
+};
+
+const copyToken = async (t: { id: number; token: string }): Promise<void> => {
+    try {
+        await navigator.clipboard.writeText(t.token);
+        copiedTokenId.value = t.id;
+        setTimeout(() => {
+            if (copiedTokenId.value === t.id) {
+                copiedTokenId.value = null;
+            }
+        }, 1500);
+    } catch (_) {
+        // noop
+    }
 };
 
 const useManualToken = (): void => {
@@ -75,7 +92,10 @@ const activeToken = () => manualActiveToken.value || props.cs_tokens.find(t => t
                     <ul v-else class="flex flex-col gap-2">
                         <li v-for="t in props.cs_tokens" :key="t.id" class="flex items-center justify-between gap-2">
                             <div class="truncate text-sm">{{ t.name }}</div>
-                            <Button size="sm" variant="outline" @click="setActive(t.id)">Show</Button>
+                            <div class="flex items-center gap-2">
+                                <Button size="sm" variant="outline" @click="copyToken(t)">{{ copiedTokenId === t.id ? 'Copied' : 'Copy' }}</Button>
+                                <Button size="sm" variant="outline" @click="setActive(t.id)">Show</Button>
+                            </div>
                         </li>
                     </ul>
 

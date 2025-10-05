@@ -15,6 +15,8 @@ const status = ref<'idle' | 'connecting' | 'success' | 'error'>('idle');
 const events = ref<string[]>([]);
 // fatal auth error (e.g., 403 on subscription) disables reconnect until token changes
 const fatalAuthError = ref<boolean>(false);
+// Debug drawer visibility
+const showDebug = ref<boolean>(false);
 
 // Timer state
 const defaultSeconds = 40;
@@ -256,23 +258,34 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div>
+    <div class="relative h-full">
         <div class="mb-3 flex items-center justify-between">
             <div>
                 <div class="text-sm text-muted-foreground">Active Token</div>
                 <div class="text-base font-medium">{{ props.token.name ?? 'Unnamed' }}</div>
             </div>
-            <div class="text-xs">
-                <span class="mr-1 text-muted-foreground">Status:</span>
-                <span
-                    :class="{
-            'text-amber-600': status === 'connecting',
-            'text-green-600': status === 'success',
-            'text-red-600': status === 'error',
-            'text-muted-foreground': status === 'idle',
-          }"
-                >{{ status }}</span>
+            <div>
+                <button
+                    type="button"
+                    class="text-xs rounded border px-2 py-1 hover:bg-muted"
+                    @click="showDebug = !showDebug"
+                >
+                    {{ showDebug ? 'Hide debug' : 'Debug' }}
+                </button>
             </div>
+        </div>
+
+        <!-- Status over the timer -->
+        <div class="mb-2 flex items-center justify-center text-xs">
+            <span class="mr-1 text-muted-foreground">Status:</span>
+            <span
+                :class="{
+                    'text-amber-600': status === 'connecting',
+                    'text-green-600': status === 'success',
+                    'text-red-600': status === 'error',
+                    'text-muted-foreground': status === 'idle',
+                }"
+            >{{ status }}</span>
         </div>
 
         <!-- Big centered timer -->
@@ -285,12 +298,32 @@ onBeforeUnmount(() => {
             </span>
         </div>
 
-        <div class="rounded-md border p-3 text-sm">
-            <div class="mb-2 text-xs text-muted-foreground">Messages</div>
-            <div v-if="events.length === 0" class="text-muted-foreground">No messages yet.</div>
-            <ul v-else class="max-h-80 overflow-auto space-y-1">
-                <li v-for="(e, i) in events" :key="i" class="rounded bg-muted px-2 py-1 font-mono">{{ e }}</li>
-            </ul>
+        <!-- Right debug drawer with messages -->
+        <div
+            class="pointer-events-none absolute inset-y-0 right-0 flex justify-end"
+            :class="showDebug ? 'w-72' : 'w-0'"
+            aria-hidden="true"
+        >
+            <aside
+                class="pointer-events-auto h-full overflow-hidden border-l bg-background transition-transform duration-200 flex flex-col"
+                :class="showDebug ? 'translate-x-0 w-72' : 'translate-x-full w-0'"
+            >
+                <div class="flex items-center justify-between border-b px-3 py-2">
+                    <div class="text-xs font-medium">Debug messages</div>
+                    <button
+                        type="button"
+                        class="text-xs rounded border px-2 py-1 hover:bg-muted"
+                        @click="showDebug = false"
+                    >Close</button>
+                </div>
+                <div class="p-3 text-sm flex-1 overflow-auto">
+                    <div class="mb-2 text-xs text-muted-foreground">Messages</div>
+                    <div v-if="events.length === 0" class="text-muted-foreground">No messages yet.</div>
+                    <ul v-else class="space-y-1 pr-2">
+                        <li v-for="(e, i) in events" :key="i" class="rounded bg-muted px-2 py-1 font-mono">{{ e }}</li>
+                    </ul>
+                </div>
+            </aside>
         </div>
     </div>
 </template>
