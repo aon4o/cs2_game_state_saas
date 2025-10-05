@@ -8,12 +8,11 @@ use App\Models\User;
 class IntegrationChannel
 {
     /**
-     * Create a new channel instance.
-     */
-    public function __construct() {}
-
-    /**
      * Authenticate the user's access to the channel.
+     *
+     * For presence channels, return the user info array. This also includes
+     * the current integration timer start info so the frontend can start
+     * its countdown immediately on subscription.
      */
     public function join(User $user, string $token): array|bool
     {
@@ -23,6 +22,10 @@ class IntegrationChannel
             return false;
         }
 
-        return $token->user_id === $user->id;
+        if ($token->user_id !== $user->id) {
+            return false;
+        }
+
+        return $token->connectionInfo();
     }
 }

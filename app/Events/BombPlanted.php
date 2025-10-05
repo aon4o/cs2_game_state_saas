@@ -2,11 +2,12 @@
 
 namespace App\Events;
 
+use App\Helpers\TokenCache;
 use App\Http\Requests\API\EventRequest;
 use App\Models\CSToken;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
@@ -17,7 +18,10 @@ class BombPlanted implements ShouldBroadcastNow
     use InteractsWithSockets;
     use SerializesModels;
 
-    public function __construct(EventRequest $request, public CSToken $token) {}
+    public function __construct(EventRequest $request, public CSToken $token)
+    {
+        TokenCache::setBombPlantedAt($token);
+    }
 
     /**
      * Get the channels the event should broadcast on.
@@ -27,7 +31,7 @@ class BombPlanted implements ShouldBroadcastNow
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel('integrations.' . $this->token->token),
+            new PresenceChannel('integrations.' . $this->token->token),
         ];
     }
 

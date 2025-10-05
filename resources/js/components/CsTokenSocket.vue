@@ -44,12 +44,19 @@ const resetTimer = (): void => {
     remainingSeconds.value = defaultSeconds;
 };
 
-const startCountdown = (): void => {
+const startCountdown = (initialRemainingSeconds?: number): void => {
     // Reset existing timer first
     stopCountdown();
+
+    // Determine how many seconds to count down from
+    const startFrom = typeof initialRemainingSeconds === 'number'
+        ? Math.max(0, Math.min(defaultSeconds, Math.floor(initialRemainingSeconds)))
+        : defaultSeconds;
+
+    remainingSeconds.value = startFrom;
     timerActive.value = true;
 
-    const endAt = Date.now() + defaultSeconds * 1000;
+    const endAt = Date.now() + startFrom * 1000;
 
     countdownTimer = setInterval(() => {
         const diff = Math.ceil((endAt - Date.now()) / 1000);
@@ -59,6 +66,28 @@ const startCountdown = (): void => {
             stopCountdown();
         }
     }, 200);
+};
+
+/**
+ * If backend provided bomb_planted_at on subscription, start timer from remaining.
+ */
+const startFromTimestampIfAny = (timestamp?: string | null): void => {
+    console.log('1', timestamp);
+    if (!timestamp) {
+        return;
+    }
+    console.log('2', timestamp);
+    const plantedAt = Date.parse(timestamp);
+    if (Number.isNaN(plantedAt)) {
+        console.log('NaN', timestamp);
+        return;
+    }
+    const elapsed = (Date.now() - plantedAt) / 1000;
+    const remaining = Math.ceil(defaultSeconds - elapsed);
+    if (remaining > 0) {
+        startCountdown(remaining);
+    }
+    console.log('done', timestamp);
 };
 
 const leaveAll = (): void => {
@@ -103,14 +132,31 @@ const connect = (): void => {
         cleanupFns.push(() => connection.unbind?.('state_change', onStateChange));
     }
 
-    // Subscribe to the private channel for this token
-    const channel = e.private(channelName);
+    // Subscribe to the presence channel for this token to receive join payload
+    const channel = (e as any).join(channelName);
 
     // Mark as connected once subscribed
     if (typeof (channel as any).subscribed === 'function') {
         (channel as any).subscribed(() => {
             status.value = 'success';
             console.info(`[Echo] Subscribed to ${channelName}`);
+        });
+    }
+
+    // Read initial payload from presence members list (sent by backend IntegrationChannel::join)
+    let processedHere = false;
+    if (typeof (channel as any).here === 'function') {
+        (channel as any).here((members: Array<any>) => {
+            if (processedHere) {
+                return;
+            }
+            processedHere = true;
+            try {
+                const initial = members && members.length ? members[0] : null;
+                startFromTimestampIfAny(initial?.bomb_planted_at ?? null);
+            } catch (_) {
+                // noop
+            }
         });
     }
 
