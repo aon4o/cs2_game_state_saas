@@ -13,6 +13,8 @@ const props = defineProps<{
 
 const status = ref<'idle' | 'connecting' | 'success' | 'error'>('idle');
 const events = ref<string[]>([]);
+// fatal auth error (e.g., 403 on subscription) disables reconnect until token changes
+const fatalAuthError = ref<boolean>(false);
 
 // Timer state
 const defaultSeconds = 40;
@@ -135,6 +137,22 @@ const connect = (): void => {
     // Subscribe to the presence channel for this token to receive join payload
     const channel = (e as any).join(channelName);
 
+    // Handle subscription/auth errors (e.g., 403 when token is not owned by the user)
+    const handleSubError = (error: any) => {
+        const code = (error && (error.status ?? error.httpStatus ?? error.code)) ?? (typeof error === 'number' ? error : null);
+        if (code === 403) {
+            fatalAuthError.value = true;
+            status.value = 'error';
+            events.value.unshift('auth.forbidden');
+            clearReconnectTimer();
+            try { e.leave(channelName); } catch (_) { /* noop */ }
+        }
+    };
+
+    if (typeof (channel as any).error === 'function') {
+        (channel as any).error(handleSubError);
+    }
+
     // Mark as connected once subscribed
     if (typeof (channel as any).subscribed === 'function') {
         (channel as any).subscribed(() => {
@@ -192,9 +210,9 @@ const connect = (): void => {
 const ensureReconnectLoop = (): void => {
     clearReconnectTimer();
 
-    // Try to connect every 5 seconds if we're not connected
+    // Try to connect every 5 seconds if we're not connected and we don't have a fatal auth error
     reconnectTimer = setInterval(() => {
-        if (status.value !== 'success') {
+        if (status.value !== 'success' && !fatalAuthError.value) {
             connect();
         }
     }, 5000);
@@ -213,6 +231,7 @@ const timerColor = computed<string>(() => {
 const displaySeconds = computed<string>(() => String(remainingSeconds.value).padStart(2, '0'));
 
 onMounted(() => {
+    fatalAuthError.value = false;
     events.value = [];
     resetTimer();
     connect();
