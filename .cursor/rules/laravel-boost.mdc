@@ -343,6 +343,7 @@ $pages->assertNoJavascriptErrors()->assertNoConsoleLogs();
 
 - Vue components must have a single root element.
 - Use `router.visit()` or `<Link>` for navigation instead of traditional links.
+- Do not edit `resources/js/actions/*` and `resources/js/routes/*`. They are auto-generated.
 
 <code-snippet name="Inertia Client Navigation" lang="vue">
 
