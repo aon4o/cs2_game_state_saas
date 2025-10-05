@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ForgottenPasswordController from '@/actions/App/Http/Controllers/Auth/ForgottenPasswordController';
+import { email as passwordEmail } from '@/routes/password';
 import InputError from '@/components/InputError.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
@@ -31,7 +31,7 @@ defineProps<{
 
         <div class="space-y-6">
             <Form
-                v-bind="ForgottenPasswordController.store.form()"
+                v-bind="passwordEmail.form()"
                 v-slot="{ errors, processing }"
             >
                 <div class="grid gap-2">

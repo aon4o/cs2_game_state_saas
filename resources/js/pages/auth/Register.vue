@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import RegisterController from '@/actions/App/Http/Controllers/Auth/RegisterController';
+import { store as registerStore } from '@/routes/register';
 import InputError from '@/components/InputError.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,7 @@ import { LoaderCircle } from 'lucide-vue-next';
         <Head title="Register" />
 
         <Form
-            v-bind="RegisterController.store.form()"
+            v-bind="registerStore.form()"
             :reset-on-success="['password', 'password_confirmation']"
             v-slot="{ errors, processing }"
             class="flex flex-col gap-6"

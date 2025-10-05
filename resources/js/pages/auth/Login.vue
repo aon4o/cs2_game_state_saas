@@ -10,7 +10,7 @@ import { register } from '@/routes';
 import { request } from '@/routes/password';
 import { Form, Head } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
-import LoginController from '@/actions/App/Http/Controllers/Auth/LoginController';
+import { store as loginStore } from '@/routes/login';
 
 defineProps<{
     status?: string;
@@ -33,7 +33,7 @@ defineProps<{
         </div>
 
         <Form
-            v-bind="LoginController.store.form()"
+            v-bind="loginStore.form()"
             :reset-on-success="['password']"
             v-slot="{ errors, processing }"
             class="flex flex-col gap-6"
