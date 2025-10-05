@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import RegisteredUserController from '@/actions/App/Http/Controllers/Auth/RegisteredUserController';
+import RegisterController from '@/actions/App/Http/Controllers/Auth/RegisterController';
 import InputError from '@/components/InputError.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,7 @@ import { LoaderCircle } from 'lucide-vue-next';
         <Head title="Register" />
 
         <Form
-            v-bind="RegisteredUserController.store.form()"
+            v-bind="RegisterController.store.form()"
             :reset-on-success="['password', 'password_confirmation']"
             v-slot="{ errors, processing }"
             class="flex flex-col gap-6"
@@ -38,6 +38,21 @@ import { LoaderCircle } from 'lucide-vue-next';
                         placeholder="Full name"
                     />
                     <InputError :message="errors.name" />
+                </div>
+
+                <div class="grid gap-2">
+                    <Label for="username">Username</Label>
+                    <Input
+                        id="username"
+                        type="text"
+                        required
+                        autofocus
+                        :tabindex="1"
+                        autocomplete="username"
+                        name="username"
+                        placeholder="Username"
+                    />
+                    <InputError :message="errors.username" />
                 </div>
 
                 <div class="grid gap-2">
@@ -103,7 +118,8 @@ import { LoaderCircle } from 'lucide-vue-next';
                     :href="login()"
                     class="underline underline-offset-4"
                     :tabindex="6"
-                    >Log in</TextLink
+                >Log in
+                </TextLink
                 >
             </div>
         </Form>

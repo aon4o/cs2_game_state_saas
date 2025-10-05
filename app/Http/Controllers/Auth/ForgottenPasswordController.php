@@ -29,9 +29,9 @@ class ForgottenPasswordController
      */
     public function store(ForgottenPasswordRequest $request): RedirectResponse
     {
-        Password::sendResetLink(
-            $request->validated('email'),
-        );
+        Password::sendResetLink([
+            'email' => $request->validated('email'),
+        ]);
 
         return back()->with('status', __('A reset link will be sent if the account exists.'));
     }
