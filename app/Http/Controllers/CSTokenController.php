@@ -43,7 +43,10 @@ class CSTokenController implements HasMiddleware
 
     public function store(CSTokenRequest $request)
     {
-        $cs_token = CSToken::create($request->validated());
+        $cs_token = CSToken::create([
+            ...$request->validated(),
+            'token' => CSToken::generate(),
+        ]);
 
         // TODO: translate
         return to_route('cs_tokens.show', $cs_token)->with('success', 'Token created successfully.');

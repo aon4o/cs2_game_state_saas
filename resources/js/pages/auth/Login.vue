@@ -33,7 +33,8 @@ defineProps<{
         </div>
 
         <Form
-            v-bind="loginStore.form()"
+            :action="loginStore.url()"
+            method="post"
             :reset-on-success="['password']"
             v-slot="{ errors, processing }"
             class="flex flex-col gap-6"

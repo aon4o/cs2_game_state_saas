@@ -31,7 +31,8 @@ defineProps<{
 
         <div class="space-y-6">
             <Form
-                v-bind="passwordEmail.form()"
+                :action="passwordEmail.url()"
+                method="post"
                 v-slot="{ errors, processing }"
             >
                 <div class="grid gap-2">

@@ -19,6 +19,7 @@ class CSTokenRequest extends FormRequest
     {
         $this->merge([
             'user_id' => auth()->id(),
+            'public' => $this->boolean('public'),
         ]);
     }
 
