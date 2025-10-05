@@ -11,7 +11,6 @@ class IntegrationEvent
 {
     public static function determineAndDispatch(EventRequest $request, CSToken $token): void
     {
-        event(new BombPlanted($request, $token));
         $event = null;
 
         if (self::isBombPlanted($request)) {
