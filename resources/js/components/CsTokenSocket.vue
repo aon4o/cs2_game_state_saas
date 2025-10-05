@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { echo } from '@laravel/echo-vue';
+import ScrollArea from '@/components/ui/ScrollArea.vue';
 
 const props = defineProps<{
     token?: {
@@ -147,7 +148,10 @@ const connect = (): void => {
             status.value = 'error';
             events.value.unshift('auth.forbidden');
             clearReconnectTimer();
-            try { e.leave(channelName); } catch (_) { /* noop */ }
+            try {
+                e.leave(channelName);
+            } catch (_) { /* noop */
+            }
         }
     };
 
@@ -314,15 +318,16 @@ onBeforeUnmount(() => {
                         type="button"
                         class="text-xs rounded border px-2 py-1 hover:bg-muted"
                         @click="showDebug = false"
-                    >Close</button>
+                    >Close
+                    </button>
                 </div>
-                <div class="p-3 text-sm flex-1 overflow-auto">
+                <ScrollArea class="p-3 text-sm flex-1">
                     <div class="mb-2 text-xs text-muted-foreground">Messages</div>
                     <div v-if="events.length === 0" class="text-muted-foreground">No messages yet.</div>
                     <ul v-else class="space-y-1 pr-2">
                         <li v-for="(e, i) in events" :key="i" class="rounded bg-muted px-2 py-1 font-mono">{{ e }}</li>
                     </ul>
-                </div>
+                </ScrollArea>
             </aside>
         </div>
     </div>

@@ -7,6 +7,7 @@ import PlaceholderPattern from '../components/PlaceholderPattern.vue';
 import IntegrationCounters from '@/components/IntegrationCounters.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import ScrollArea from '@/components/ui/ScrollArea.vue';
 import { ref } from 'vue';
 import CsTokenSocket from '@/components/CsTokenSocket.vue';
 
@@ -83,21 +84,26 @@ const activeToken = () => manualActiveToken.value || props.cs_tokens.find(t => t
                     <PlaceholderPattern />
                 </div>
                 <div
-                    class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border p-4"
+                    class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border p-4 flex h-full min-h-0 flex-col"
                 >
                     <h3 class="mb-2 text-sm font-medium">Your Integrations</h3>
                     <div v-if="!props.cs_tokens || props.cs_tokens.length === 0" class="text-sm text-muted-foreground">
                         No tokens yet.
                     </div>
-                    <ul v-else class="flex flex-col gap-2">
-                        <li v-for="t in props.cs_tokens" :key="t.id" class="flex items-center justify-between gap-2">
-                            <div class="truncate text-sm">{{ t.name }}</div>
-                            <div class="flex items-center gap-2">
-                                <Button size="sm" variant="outline" @click="copyToken(t)">{{ copiedTokenId === t.id ? 'Copied' : 'Copy' }}</Button>
-                                <Button size="sm" variant="outline" @click="setActive(t.id)">Show</Button>
-                            </div>
-                        </li>
-                    </ul>
+                    <ScrollArea v-else class="flex-1 min-h-0 pr-1">
+                        <ul class="flex flex-col gap-2">
+                            <li v-for="t in props.cs_tokens" :key="t.id"
+                                class="flex items-center justify-between gap-2">
+                                <div class="truncate text-sm">{{ t.name }}</div>
+                                <div class="flex items-center gap-2">
+                                    <Button size="sm" variant="outline" @click="copyToken(t)">
+                                        {{ copiedTokenId === t.id ? 'Copied' : 'Copy' }}
+                                    </Button>
+                                    <Button size="sm" variant="outline" @click="setActive(t.id)">Show</Button>
+                                </div>
+                            </li>
+                        </ul>
+                    </ScrollArea>
 
                     <div class="mt-4 border-t border-sidebar-border/70 pt-4 dark:border-sidebar-border">
                         <div class="mb-2 text-xs font-medium text-muted-foreground">Use a token manually</div>
