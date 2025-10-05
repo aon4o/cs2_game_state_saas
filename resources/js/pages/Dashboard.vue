@@ -6,6 +6,7 @@ import { Head } from '@inertiajs/vue3';
 import PlaceholderPattern from '../components/PlaceholderPattern.vue';
 import IntegrationCounters from '@/components/IntegrationCounters.vue';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { ref } from 'vue';
 import CsTokenSocket from '@/components/CsTokenSocket.vue';
 
@@ -26,8 +27,29 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const activeTokenId = ref<number | null>(props.cs_tokens?.[0]?.id ?? null);
-const setActive = (id: number) => (activeTokenId.value = id);
-const activeToken = () => props.cs_tokens.find(t => t.id === activeTokenId.value) || null;
+const manualToken = ref<string>('');
+const manualActiveToken = ref<null | { id: number; name: string; token: string; public: boolean }>(null);
+
+const setActive = (id: number) => {
+    manualActiveToken.value = null; // switching to a saved token clears manual selection
+    activeTokenId.value = id;
+};
+
+const useManualToken = (): void => {
+    const token = manualToken.value.trim();
+    if (!token) {
+        return;
+    }
+    manualActiveToken.value = {
+        id: -1,
+        name: 'Manual token',
+        token,
+        public: false
+    };
+    activeTokenId.value = null; // ensure manual takes precedence
+};
+
+const activeToken = () => manualActiveToken.value || props.cs_tokens.find(t => t.id === activeTokenId.value) || null;
 </script>
 
 <template>
@@ -56,6 +78,21 @@ const activeToken = () => props.cs_tokens.find(t => t.id === activeTokenId.value
                             <Button size="sm" variant="outline" @click="setActive(t.id)">Show</Button>
                         </li>
                     </ul>
+
+                    <div class="mt-4 border-t border-sidebar-border/70 pt-4 dark:border-sidebar-border">
+                        <div class="mb-2 text-xs font-medium text-muted-foreground">Use a token manually</div>
+                        <div class="flex items-center gap-2">
+                            <Input
+                                v-model="manualToken"
+                                type="text"
+                                placeholder="Enter token..."
+                                class="flex-1"
+                            />
+                            <Button size="sm" @click="useManualToken" :disabled="!manualToken.trim()">
+                                Use token
+                            </Button>
+                        </div>
+                    </div>
                 </div>
                 <div
                     class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
