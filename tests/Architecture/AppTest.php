@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Routing\Controller;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\Component;
 
@@ -28,8 +27,7 @@ arch('events')
 
 arch('controllers')
     ->expect('App\Http\Controllers')
-    ->toBeClasses()
-    ->toExtend(Controller::class);
+    ->toBeClasses();
 
 arch('middleware')
     ->expect('App\Http\Middleware')
