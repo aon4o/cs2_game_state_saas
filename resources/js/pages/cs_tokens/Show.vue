@@ -7,6 +7,7 @@ import { Form, Head, Link } from '@inertiajs/vue3';
 import type { BreadcrumbItem } from '@/types';
 import { ref } from 'vue';
 import CsTokenConfigInstructions from '@/components/CsTokenConfigInstructions.vue';
+import { Eye, EyeOff } from 'lucide-vue-next';
 
 const props = defineProps<{
     cs_token: {
@@ -67,7 +68,11 @@ const copyToken = async () => {
                     </div>
                     <div class="flex items-center justify-between px-4 py-3">
                         <div class="text-sm text-muted-foreground">Visibility</div>
-                        <div class="text-sm">{{ props.cs_token.public ? 'Public' : 'Private' }}</div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <Eye v-if="props.cs_token.public" class="h-4 w-4 text-green-600" aria-label="Public" />
+                            <EyeOff v-else class="h-4 w-4 text-red-600" aria-label="Private" />
+                            <span>{{ props.cs_token.public ? 'Public' : 'Private' }}</span>
+                        </div>
                     </div>
                     <div class="flex items-center justify-between px-4 py-3">
                         <div class="text-sm text-muted-foreground">Created</div>

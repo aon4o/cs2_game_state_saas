@@ -30,7 +30,9 @@ const options = [
 
 type OptionKey = typeof options[number]['key'];
 
-const selected = ref<Record<OptionKey, boolean>>({
+import { reactive } from 'vue';
+
+const selected = reactive<Record<OptionKey, boolean>>({
     map_round_wins: true,
     map: true,
     player_id: true,
@@ -53,7 +55,7 @@ const cfgFileName = computed(() => {
 
 const configText = computed(() => {
     const dataLines = options
-        .map(o => `        "${o.key}" "${selected.value[o.key] ? '1' : '0'}"`)
+        .map(o => `        "${o.key}" "${selected[o.key] ? '1' : '0'}"`)
         .join('\n');
 
     return `
@@ -81,6 +83,18 @@ const copyConfig = async () => {
         await navigator.clipboard.writeText(configText.value);
         copied.value = true;
         setTimeout(() => (copied.value = false), 1500);
+    } catch (_) {
+        // noop
+    }
+};
+
+// Copy filename state & handler
+const copiedName = ref(false);
+const copyFileName = async () => {
+    try {
+        await navigator.clipboard.writeText(cfgFileName.value);
+        copiedName.value = true;
+        setTimeout(() => (copiedName.value = false), 1500);
     } catch (_) {
         // noop
     }
@@ -128,10 +142,14 @@ const prev = () => {
                 <li v-if="step === 1" class="rounded-xl border border-sidebar-border/70 p-4 dark:border-sidebar-border">
                     <div class="flex items-start gap-3">
                         <div class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">1</div>
-                        <div class="space-y-1">
+                        <div class="w-full">
                             <div class="font-medium">Create a config file</div>
-                            <div class="text-sm text-muted-foreground">
-                                Create a file named <code class="font-mono">{{ cfgFileName }}</code> in your game's cfg folder.
+                            <div class="mt-2 rounded-md border bg-muted/50 p-3">
+                                <div class="flex items-center justify-between gap-3">
+                                    <code class="font-mono text-base sm:text-lg">{{ cfgFileName }}</code>
+                                    <Button size="sm" variant="outline" @click="copyFileName">{{ copiedName ? 'Copied' : 'Copy' }}</Button>
+                                </div>
+                                <div class="mt-1 text-xs text-muted-foreground">Place this file in your game's cfg folder.</div>
                             </div>
                         </div>
                     </div>
@@ -146,7 +164,7 @@ const prev = () => {
 
                             <div class="grid gap-3 sm:grid-cols-2">
                                 <div v-for="opt in options" :key="opt.key" class="flex items-start gap-3">
-                                    <Checkbox :id="opt.key" :checked="selected[opt.key]" @update:checked="(v: boolean) => (selected[opt.key] = v)" />
+                                    <Checkbox :id="opt.key" v-model="selected[opt.key]" />
                                     <div>
                                         <Label :for="opt.key" class="cursor-pointer">{{ opt.label }}</Label>
                                         <div class="text-xs text-muted-foreground">{{ opt.help }}</div>
