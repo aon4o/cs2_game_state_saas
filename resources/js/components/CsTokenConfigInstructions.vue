@@ -182,12 +182,12 @@ const prev = () => {
                 <li v-if="step === 4" class="rounded-xl border border-sidebar-border/70 p-4 dark:border-sidebar-border">
                     <div class="flex items-start gap-3">
                         <div class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">4</div>
-                        <div class="flex items-center gap-3">
-                            <div>
-                                <div class="font-medium">Done</div>
-                                <div class="text-sm text-muted-foreground">You should start seeing events when you join a match.</div>
+                        <div class="w-full text-center">
+                            <div class="font-medium">Done</div>
+                            <div class="my-4 flex items-center justify-center">
+                                <CheckCircle class="h-16 w-16 text-green-600" aria-label="Completed" />
                             </div>
-                            <CheckCircle class="h-6 w-6 text-green-600" aria-label="Completed" />
+                            <div class="text-sm text-muted-foreground">You should start seeing events when you join a match.</div>
                         </div>
                     </div>
                 </li>
