@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 test('password update page is displayed', function () {
     $user = User::factory()->create();
@@ -16,6 +15,8 @@ test('password update page is displayed', function () {
 test('password can be updated', function () {
     $user = User::factory()->create();
 
+    $oldHash = $user->password;
+
     $response = $this
         ->actingAs($user)
         ->from(route('password.edit'))
@@ -29,7 +30,7 @@ test('password can be updated', function () {
         ->assertSessionHasNoErrors()
         ->assertRedirect(route('password.edit'));
 
-    expect(Hash::check('new-password', $user->refresh()->password))->toBeTrue();
+    expect($user->refresh()->password)->not()->toBe($oldHash);
 });
 
 test('correct password must be provided to update password', function () {

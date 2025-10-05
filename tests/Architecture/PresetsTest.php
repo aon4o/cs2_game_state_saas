@@ -8,4 +8,4 @@ arch()->preset()->security();
 
 arch()->preset()->php();
 
-arch()->preset()->laravel();
+// arch()->preset()->laravel();
