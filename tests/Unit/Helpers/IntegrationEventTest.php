@@ -8,6 +8,7 @@ use App\Helpers\IntegrationEvent;
 use App\Http\Requests\API\EventRequest;
 use App\Models\CSToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event as EventFacade;
 use Mockery as m;
 
 uses(RefreshDatabase::class);
@@ -41,10 +42,13 @@ it('dispatches BombPlanted when bomb is planted', function () {
 
     $token = CSToken::factory()->create();
 
-    $bombAlias = m::mock('alias:' . BombPlanted::class);
-    $bombAlias->shouldReceive('broadcast')->once()->with($request, $token);
+    EventFacade::fake();
 
     IntegrationEvent::determineAndDispatch($request, $token);
+
+    EventFacade::assertDispatched(BombPlanted::class, function (BombPlanted $event) use ($token) {
+        return $event->token->is($token);
+    });
 });
 
 it('dispatches RoundEnded when round is over', function () {
@@ -54,10 +58,13 @@ it('dispatches RoundEnded when round is over', function () {
 
     $token = CSToken::factory()->create();
 
-    $roundAlias = m::mock('alias:' . RoundEnded::class);
-    $roundAlias->shouldReceive('broadcast')->once()->with($request, $token);
+    EventFacade::fake();
 
     IntegrationEvent::determineAndDispatch($request, $token);
+
+    EventFacade::assertDispatched(RoundEnded::class, function (RoundEnded $event) use ($token) {
+        return $event->token->is($token);
+    });
 });
 
 it('does nothing when no known event detected', function () {
@@ -67,11 +74,10 @@ it('does nothing when no known event detected', function () {
 
     $token = CSToken::factory()->create();
 
-    $bombAlias = m::mock('alias:' . BombPlanted::class);
-    $bombAlias->shouldNotReceive('broadcast');
-
-    $roundAlias = m::mock('alias:' . RoundEnded::class);
-    $roundAlias->shouldNotReceive('broadcast');
+    EventFacade::fake();
 
     IntegrationEvent::determineAndDispatch($request, $token);
+
+    EventFacade::assertNotDispatched(BombPlanted::class);
+    EventFacade::assertNotDispatched(RoundEnded::class);
 });
