@@ -3,9 +3,10 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { dashboard } from '@/routes';
 import cs_tokens from '@/routes/cs_tokens';
 import { Button } from '@/components/ui/button';
-import { Head, Link, Form } from '@inertiajs/vue3';
+import { Form, Head, Link } from '@inertiajs/vue3';
 import type { BreadcrumbItem } from '@/types';
 import { ref } from 'vue';
+import CsTokenConfigInstructions from '@/components/CsTokenConfigInstructions.vue';
 
 const props = defineProps<{
     cs_token: {
@@ -79,8 +80,11 @@ const copyToken = async () => {
                 </div>
             </div>
 
+            <CsTokenConfigInstructions :csToken="props.cs_token" />
+
             <div class="mt-6">
-                <Link :href="cs_tokens.index()" class="text-sm text-muted-foreground hover:underline">Back to list</Link>
+                <Link :href="cs_tokens.index()" class="text-sm text-muted-foreground hover:underline">Back to list
+                </Link>
             </div>
         </div>
     </AppLayout>
