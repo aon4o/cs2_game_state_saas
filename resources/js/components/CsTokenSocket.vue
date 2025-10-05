@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { echo } from '@laravel/echo-vue';
 
 const props = defineProps<{
@@ -14,6 +14,12 @@ const props = defineProps<{
 const status = ref<'idle' | 'connecting' | 'success' | 'error'>('idle');
 const events = ref<string[]>([]);
 
+// Timer state
+const defaultSeconds = 40;
+const remainingSeconds = ref<number>(defaultSeconds);
+const timerActive = ref<boolean>(false);
+let countdownTimer: ReturnType<typeof setInterval> | null = null;
+
 // holders for cleanup helpers
 let cleanupFns: Array<() => void> = [];
 let reconnectTimer: ReturnType<typeof setInterval> | null = null;
@@ -23,6 +29,36 @@ const clearReconnectTimer = (): void => {
         clearInterval(reconnectTimer);
         reconnectTimer = null;
     }
+};
+
+const stopCountdown = (): void => {
+    if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+    }
+    timerActive.value = false;
+};
+
+const resetTimer = (): void => {
+    stopCountdown();
+    remainingSeconds.value = defaultSeconds;
+};
+
+const startCountdown = (): void => {
+    // Reset existing timer first
+    stopCountdown();
+    timerActive.value = true;
+
+    const endAt = Date.now() + defaultSeconds * 1000;
+
+    countdownTimer = setInterval(() => {
+        const diff = Math.ceil((endAt - Date.now()) / 1000);
+        remainingSeconds.value = Math.max(0, diff);
+
+        if (diff <= 0) {
+            stopCountdown();
+        }
+    }, 200);
 };
 
 const leaveAll = (): void => {
@@ -81,13 +117,15 @@ const connect = (): void => {
     // Listen only for required events and append event name to messages
     channel.listen('.bomb.planted', (_payload: unknown) => {
         events.value.unshift('bomb.planted');
+        startCountdown();
         if (events.value.length > 200) {
             events.value.length = 200;
         }
     });
 
-    channel.listen('round.ended', (_payload: unknown) => {
+    channel.listen('.round.ended', (_payload: unknown) => {
         events.value.unshift('round.ended');
+        resetTimer();
         if (events.value.length > 200) {
             events.value.length = 200;
         }
@@ -116,8 +154,21 @@ const ensureReconnectLoop = (): void => {
     }, 5000);
 };
 
+// Timer derived state
+const timerColor = computed<string>(() => {
+    if (!timerActive.value) {
+        return '#ffffff';
+    }
+    const ratio = Math.max(0, Math.min(1, remainingSeconds.value / defaultSeconds));
+    const hue = 120 * ratio; // 120 (green) -> 0 (red)
+    return `hsl(${hue}, 100%, 50%)`;
+});
+
+const displaySeconds = computed<string>(() => String(remainingSeconds.value).padStart(2, '0'));
+
 onMounted(() => {
     events.value = [];
+    resetTimer();
     connect();
     ensureReconnectLoop();
 });
@@ -126,6 +177,7 @@ watch(
     () => props.token?.token,
     () => {
         events.value = [];
+        resetTimer();
         connect();
         ensureReconnectLoop();
     }
@@ -133,6 +185,7 @@ watch(
 
 onBeforeUnmount(() => {
     clearReconnectTimer();
+    stopCountdown();
     leaveAll();
 });
 </script>
@@ -155,6 +208,16 @@ onBeforeUnmount(() => {
           }"
                 >{{ status }}</span>
             </div>
+        </div>
+
+        <!-- Big centered timer -->
+        <div class="flex items-center justify-center py-8">
+            <span
+                class="font-mono text-7xl md:text-8xl font-bold select-none"
+                :style="{ color: timerColor }"
+            >
+                {{ displaySeconds }}
+            </span>
         </div>
 
         <div class="rounded-md border p-3 text-sm">
