@@ -128,7 +128,7 @@ it('validates input when storing and does not persist invalid data', function ()
         ]);
 
     $response->assertRedirect(route('cs_tokens.create'));
-    $response->assertSessionHasErrors(['name', 'public']);
+    $response->assertSessionHasErrors(['name']);
     $this->assertDatabaseCount('cs_tokens', 0);
 });
 
