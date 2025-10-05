@@ -83,6 +83,10 @@ class CSTokenController implements HasMiddleware
 
     public function destroy(CSToken $cs_token): RedirectResponse
     {
+        if ($cs_token->user_id !== auth()->id()) {
+            abort(403);
+        }
+
         $cs_token->delete();
 
         // TODO: translate

@@ -23,6 +23,13 @@ class CSToken extends Model
         'public',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'public' => 'boolean',
+        ];
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
