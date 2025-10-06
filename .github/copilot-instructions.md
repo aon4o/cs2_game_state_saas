@@ -256,6 +256,8 @@ Route::get('/users', function () {
   use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] <name>` to create a feature test, and pass `--unit`
   to create a unit test. Most tests should be feature tests.
+- When working on tests, do NOT change application code unless explicitly requested by the user. If you need to change
+  application code, ask the user for approval first.
 
 ### Vite Error
 
