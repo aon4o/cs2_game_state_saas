@@ -41,6 +41,19 @@ alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
 5. Install node modules: `npm install`
 6. Run `sail npm run dev` to compile all CSS and JS files
 
-## Testing
+## Testing && Linting
 
-TODO
+```bash
+composer test           // runs all tests in parallel mode
+composer test:unit      // runs only unit tests
+composer test:feat      // runs only feature tests
+composer test:arch      // runs only architecture tests
+
+composer types          // runs type check tests
+
+composer lint           // runs PHP code linting
+composer lint:test      // only displays linting errors
+
+composer refactor       // runs Rector to fix code smells
+composer refactor:test  // only displays Rector suggestions
+```

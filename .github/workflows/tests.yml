@@ -11,8 +11,13 @@ on:
       - main
 
 jobs:
-  ci:
+  tests:
+    name: ${{ matrix.suite }} tests
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [arch, unit, feat]
 
     steps:
       - name: Checkout
@@ -31,20 +36,12 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Install Node Dependencies
-        run: npm ci
-
-      - name: Install Dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
-
-      - name: Copy Environment File
-        run: cp .env.example .env
-
-      - name: Generate Application Key
-        run: php artisan key:generate
-
-      - name: Build Assets
-        run: npm run build
+      - name: Install Dependencies && Setup Environment
+        run: |
+          npm ci
+          composer install --no-interaction --prefer-dist --optimize-autoloader
+          cp .env.example .env
+          npm run build
 
       - name: Tests
-        run: ./vendor/bin/pest
+        run: composer test:${{ matrix.suite }}

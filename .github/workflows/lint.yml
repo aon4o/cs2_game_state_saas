@@ -29,8 +29,11 @@ jobs:
           composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
           npm install
 
-      - name: Run Pint
-        run: vendor/bin/pint
+      - name: Lint Backend
+        run: composer lint:test
+
+      - name: Format Backend
+        run: composer refactor:test
 
       - name: Format Frontend
         run: npm run format
