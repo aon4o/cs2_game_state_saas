@@ -13,7 +13,7 @@ class AuthHelper
     /**
      * @param  string  $name
      * @param  string  $username
-     * @param  string  $email
+     * @param  string|null  $email
      * @param  string|null  $password
      * @param  array  $social_auth
      *
@@ -22,7 +22,7 @@ class AuthHelper
     public static function register(
         string $name,
         string $username,
-        string $email,
+        string|null $email = null,
         string|null $password = null,
         array $social_auth = [],
     ): User {

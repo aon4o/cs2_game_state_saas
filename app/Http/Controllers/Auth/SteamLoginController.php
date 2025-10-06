@@ -21,22 +21,14 @@ class SteamLoginController
         $steam_user = Socialite::driver('steam')->user();
 
         // TODO: Try to get verified status from Steam API
-        $client = User::where('social_auth->steam', $steam_user->getId())->first();
-
-        if (! $client) {
-            $client = User::where('email', $steam_user->getEmail())->first();
-
-            $client?->update([
-                'social_auth' => ['steam' => $steam_user->getId()],
-            ]);
-        }
+        $client = User::where('social_auth->steam->id', $steam_user->getId())->first();
 
         if (! $client) {
             $client = AuthHelper::register(
                 $steam_user->getName(),
                 $steam_user->getNickname(),
                 $steam_user->getEmail(),
-                social_auth: ['steam' => $steam_user->getId()],
+                social_auth: ['steam' => $steam_user],
             );
         }
 

@@ -42,6 +42,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $appends = [
+        'avatar',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -52,14 +56,21 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'social_auth' => 'array',
+            'social_auth' => 'object',
         ];
     }
 
     public function password(): Attribute
     {
         return Attribute::make(
-            set: fn (string $value) => Hash::make($value),
+            set: fn (string|null $value) => $value ? Hash::make($value) : null,
+        );
+    }
+
+    public function avatar(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->social_auth->steam->avatar,
         );
     }
 

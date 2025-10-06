@@ -40,7 +40,7 @@ return [
     'steam' => [
         'client_id' => null,
         'client_secret' => env('STEAM_CLIENT_SECRET'),
-        'redirect' => env('STEAM_REDIRECT_URI'),
+        'redirect' => env('STEAM_REDIRECT_URI', env('APP_URL') . '/steam/callback'),
         'allowed_hosts' => [
             env('APP_URL'),
         ],
