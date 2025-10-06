@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { dashboard, login, register } from '@/routes';
+import { dashboard } from '@/routes';
+import { login } from '@/routes/steam';
 import { Head, Link } from '@inertiajs/vue3';
 </script>
 
@@ -27,14 +28,20 @@ import { Head, Link } from '@inertiajs/vue3';
                         :href="login()"
                         class="inline-block rounded-sm border border-transparent px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#19140035] dark:text-[#EDEDEC] dark:hover:border-[#3E3E3A]"
                     >
-                        Log in
+                        <img src="/img/steam1.png" alt="Sign in with Steam" class="h-8 w-auto" />
                     </Link>
-                    <Link
-                        :href="register()"
-                        class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
-                    >
-                        Register
-                    </Link>
+                    <!-- <Link-->
+                    <!--     :href="login()"-->
+                    <!--     class="inline-block rounded-sm border border-transparent px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#19140035] dark:text-[#EDEDEC] dark:hover:border-[#3E3E3A]"-->
+                    <!-- >-->
+                    <!--     Log in-->
+                    <!-- </Link>-->
+                    <!-- <Link-->
+                    <!--     :href="register()"-->
+                    <!--     class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"-->
+                    <!-- >-->
+                    <!--     Register-->
+                    <!-- </Link>-->
                 </template>
             </nav>
         </header>
