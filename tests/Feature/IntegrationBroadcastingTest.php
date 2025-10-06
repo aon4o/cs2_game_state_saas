@@ -65,11 +65,8 @@ it('authorizes authentication and returns presence data for the owner', function
         expect($channelData)
             ->toBeArray()
             ->and($channelData)
-            ->toHaveKey('user_info');
-
-        // Our IntegrationChannel::join returns CSToken::connectionInfo()
-        // which includes the "bomb_planted_at" key via TokenCache.
-        expect($channelData['user_info'])
+            ->toHaveKey('user_info')
+            ->and($channelData['user_info'])
             ->toBeArray()
             ->toHaveKey('bomb_planted_at');
     }
