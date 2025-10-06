@@ -41,3 +41,8 @@ pest()->extend(TestCase::class)->in('Architecture');
 | global functions to help you to reduce the number of lines of code in your test files.
 |
 */
+
+function tokenPresenceChannel(string $token): string
+{
+    return "presence-integrations.$token";
+}
