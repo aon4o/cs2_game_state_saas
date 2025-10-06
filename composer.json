@@ -19,10 +19,7 @@
         "laravel/socialite": "^5.23",
         "laravel/tinker": "^2.10.1",
         "laravel/wayfinder": "^0.1.9",
-        "socialiteproviders/discord": "^4.2",
-        "socialiteproviders/google": "^4.1",
-        "socialiteproviders/steam": "^4.3",
-        "socialiteproviders/twitch": "^5.4"
+        "socialiteproviders/steam": "^4.3"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

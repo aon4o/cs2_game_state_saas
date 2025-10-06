@@ -7,7 +7,7 @@ use App\Http\Controllers\Auth\ForgottenPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-use App\Http\Controllers\Auth\SocialLoginController;
+use App\Http\Controllers\Auth\SteamLoginController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -35,16 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 });
 
-Route::controller(SocialLoginController::class)->middleware('guest')->group(function () {
-    Route::get('discord/login', 'discordLogin')->name('discord.login');
-    Route::get('discord/callback', 'discordCallback')->name('discord.callback');
-
-    Route::get('google/login', 'googleLogin')->name('google.login');
-    Route::get('google/callback', 'googleCallback')->name('google.callback');
-
-    Route::get('steam/login', 'steamLogin')->name('steam.login');
-    Route::get('steam/callback', 'steamCallback')->name('steam.callback');
-
-    Route::get('twitch/login', 'twitchLogin')->name('twitch.login');
-    Route::get('twitch/callback', 'twitchCallback')->name('twitch.callback');
+Route::controller(SteamLoginController::class)->middleware('guest')->group(function () {
+    Route::get('steam/login', 'show')->name('steam.login');
+    Route::get('steam/callback', 'create')->name('steam.callback');
 });

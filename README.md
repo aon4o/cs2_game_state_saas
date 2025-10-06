@@ -23,6 +23,8 @@ TODO
 
 - [CS2 Game State Integration Docs](https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive_Game_State_Integration)
 - [Data Types](https://github.com/Morabotti/csgo-gsi-types/blob/master/index.d.ts)
+- [Steam Dev - API](https://steamcommunity.com/dev)
+- [Steam Auth Provider](https://socialiteproviders.com/Steam/#add-configuration-to-config-services-php)
 
 ## Installation
 
