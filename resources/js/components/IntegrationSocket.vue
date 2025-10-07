@@ -77,22 +77,22 @@ const startCountdown = (initialRemainingSeconds?: number): void => {
  * If backend provided bomb_planted_at on subscription, start timer from remaining.
  */
 const startFromTimestampIfAny = (timestamp?: string | null): void => {
-    console.log('1', timestamp);
     if (!timestamp) {
         return;
     }
-    console.log('2', timestamp);
+
     const plantedAt = Date.parse(timestamp);
+
     if (Number.isNaN(plantedAt)) {
-        console.log('NaN', timestamp);
         return;
     }
+
     const elapsed = (Date.now() - plantedAt) / 1000;
     const remaining = Math.ceil(defaultSeconds - elapsed);
+
     if (remaining > 0) {
         startCountdown(remaining);
     }
-    console.log('done', timestamp);
 };
 
 const leaveAll = (): void => {
