@@ -7,11 +7,11 @@ namespace App\Helpers;
 use App\Events\BombPlanted;
 use App\Events\RoundEnded;
 use App\Http\Requests\API\EventRequest;
-use App\Models\CSToken;
+use App\Models\Integration;
 
 class IntegrationEvent
 {
-    public static function determineAndDispatch(EventRequest $request, CSToken $token): void
+    public static function determineAndDispatch(EventRequest $request, Integration $integration): void
     {
         $event = null;
 
@@ -22,7 +22,7 @@ class IntegrationEvent
         }
 
         if ($event) {
-            $event::broadcast($request, $token);
+            $event::broadcast($request, $integration);
         }
     }
 

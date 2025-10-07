@@ -6,7 +6,7 @@ use App\Events\BombPlanted;
 use App\Events\RoundEnded;
 use App\Helpers\IntegrationEvent;
 use App\Http\Requests\API\EventRequest;
-use App\Models\CSToken;
+use App\Models\Integration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event as EventFacade;
 use Mockery as m;
@@ -40,14 +40,14 @@ it('dispatches BombPlanted when bomb is planted', function () {
     // Ensure isRoundEnded check will not be called due to elseif, but stub just in case
     $request->shouldReceive('input')->with('round.phase')->andReturn(null)->byDefault();
 
-    $token = CSToken::factory()->create();
+    $integration = Integration::factory()->create();
 
     EventFacade::fake();
 
-    IntegrationEvent::determineAndDispatch($request, $token);
+    IntegrationEvent::determineAndDispatch($request, $integration);
 
-    EventFacade::assertDispatched(BombPlanted::class, function (BombPlanted $event) use ($token) {
-        return $event->token->is($token);
+    EventFacade::assertDispatched(BombPlanted::class, function (BombPlanted $event) use ($integration) {
+        return $event->integration->is($integration);
     });
 });
 
@@ -56,14 +56,14 @@ it('dispatches RoundEnded when round is over', function () {
     $request->shouldReceive('input')->with('added.round.bomb')->andReturn(false);
     $request->shouldReceive('input')->with('round.phase')->andReturn('over');
 
-    $token = CSToken::factory()->create();
+    $integration = Integration::factory()->create();
 
     EventFacade::fake();
 
-    IntegrationEvent::determineAndDispatch($request, $token);
+    IntegrationEvent::determineAndDispatch($request, $integration);
 
-    EventFacade::assertDispatched(RoundEnded::class, function (RoundEnded $event) use ($token) {
-        return $event->token->is($token);
+    EventFacade::assertDispatched(RoundEnded::class, function (RoundEnded $event) use ($integration) {
+        return $event->integration->is($integration);
     });
 });
 
@@ -72,11 +72,11 @@ it('does nothing when no known event detected', function () {
     $request->shouldReceive('input')->with('added.round.bomb')->andReturn(false);
     $request->shouldReceive('input')->with('round.phase')->andReturn('live');
 
-    $token = CSToken::factory()->create();
+    $integration = Integration::factory()->create();
 
     EventFacade::fake();
 
-    IntegrationEvent::determineAndDispatch($request, $token);
+    IntegrationEvent::determineAndDispatch($request, $integration);
 
     EventFacade::assertNotDispatched(BombPlanted::class);
     EventFacade::assertNotDispatched(RoundEnded::class);

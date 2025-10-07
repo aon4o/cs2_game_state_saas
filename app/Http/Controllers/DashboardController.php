@@ -27,8 +27,8 @@ class DashboardController implements HasMiddleware
      */
     public function __invoke(Request $request): Response
     {
-        $cs_tokens = $request->user()->tokens;
+        $integrations = $request->user()->integrations;
 
-        return Inertia::render('Dashboard', compact('cs_tokens'));
+        return Inertia::render('Dashboard', compact('integrations'));
     }
 }

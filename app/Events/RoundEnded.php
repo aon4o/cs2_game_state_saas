@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Events;
 
-use App\Helpers\TokenCache;
+use App\Helpers\IntegrationCache;
 use App\Http\Requests\API\EventRequest;
-use App\Models\CSToken;
+use App\Models\Integration;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
@@ -20,9 +20,9 @@ class RoundEnded implements ShouldBroadcastNow
     use InteractsWithSockets;
     use SerializesModels;
 
-    public function __construct(EventRequest $request, public CSToken $token)
+    public function __construct(EventRequest $request, public Integration $integration)
     {
-        TokenCache::clearBombPlantedAt($token);
+        IntegrationCache::clearBombPlantedAt($integration);
     }
 
     /**
@@ -33,7 +33,7 @@ class RoundEnded implements ShouldBroadcastNow
     public function broadcastOn(): array
     {
         return [
-            new PresenceChannel('integrations.' . $this->token->token),
+            new PresenceChannel('integrations.' . $this->integration->token),
         ];
     }
 

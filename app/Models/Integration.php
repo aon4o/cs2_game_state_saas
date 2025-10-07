@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Helpers\TokenCache;
+use App\Helpers\IntegrationCache;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Random\RandomException;
 
-class CSToken extends Model
+class Integration extends Model
 {
     use HasFactory;
-
-    protected $table = 'cs_tokens';
 
     protected $fillable = [
         'user_id',
@@ -38,7 +36,7 @@ class CSToken extends Model
     /**
      * @throws RandomException
      */
-    public static function generate(): string
+    public static function generateToken(): string
     {
         do {
             $token = bin2hex(random_bytes(32));
@@ -50,7 +48,7 @@ class CSToken extends Model
     public function connectionInfo(): array
     {
         return [
-            'bomb_planted_at' => TokenCache::getBombPlantedAt($this),
+            'bomb_planted_at' => IntegrationCache::getBombPlantedAt($this),
         ];
     }
 }

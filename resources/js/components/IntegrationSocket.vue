@@ -4,7 +4,7 @@ import { echo } from '@laravel/echo-vue';
 import ScrollArea from '@/components/ui/ScrollArea.vue';
 
 const props = defineProps<{
-    token?: {
+    integration?: {
         id: number;
         name: string;
         token: string;
@@ -106,7 +106,7 @@ const leaveAll = (): void => {
 };
 
 const connect = (): void => {
-    const current = props.token;
+    const current = props.integration;
     if (!current) {
         return;
     }
@@ -245,7 +245,7 @@ onMounted(() => {
 });
 
 watch(
-    () => props.token?.token,
+    () => props.integration?.token,
     () => {
         events.value = [];
         resetTimer();
@@ -266,7 +266,7 @@ onBeforeUnmount(() => {
         <div class="mb-3 flex items-center justify-between">
             <div>
                 <div class="text-sm text-muted-foreground">Active Token</div>
-                <div class="text-base font-medium">{{ props.token.name ?? 'Unnamed' }}</div>
+                <div class="text-base font-medium">{{ props.integration.name ?? 'Unnamed' }}</div>
             </div>
             <div>
                 <button

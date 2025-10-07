@@ -6,7 +6,7 @@ namespace App\Http\Controllers\API;
 
 use App\Helpers\IntegrationEvent;
 use App\Http\Requests\API\EventRequest;
-use App\Models\CSToken;
+use App\Models\Integration;
 use Illuminate\Http\JsonResponse;
 
 class EventController
@@ -16,13 +16,13 @@ class EventController
      */
     public function __invoke(EventRequest $request): JsonResponse
     {
-        $token = CSToken::where('token', $request->input('auth.token'))->first();
+        $integration = Integration::firstWhere('token', $request->input('auth.token'));
 
-        if (! $token) {
+        if (! $integration) {
             return response()->json(['message' => 'Invalid token'], 401);
         }
 
-        IntegrationEvent::determineAndDispatch($request, $token);
+        IntegrationEvent::determineAndDispatch($request, $integration);
 
         return response()->json(['ok' => true]);
     }

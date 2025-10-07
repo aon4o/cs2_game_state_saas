@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Helpers\TokenCache;
-use App\Models\CSToken;
+use App\Helpers\IntegrationCache;
+use App\Models\Integration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -44,33 +44,33 @@ it('returns 401 when token is invalid', function () {
 });
 
 it('processes bomb planted payload and broadcasts event', function () {
-    $token = CSToken::factory()->create();
+    $integration = Integration::factory()->create();
 
     $payload = array_replace_recursive(validProvider(), [
-        'auth' => ['token' => $token->token],
+        'auth' => ['token' => $integration->token],
         'added' => ['round' => ['bomb' => true]],
     ]);
 
     // Ensure empty state first
-    TokenCache::clearBombPlantedAt($token);
-    expect(TokenCache::getBombPlantedAt($token))->toBeNull();
+    IntegrationCache::clearBombPlantedAt($integration);
+    expect(IntegrationCache::getBombPlantedAt($integration))->toBeNull();
 
     $this->postJson(route('event'), $payload)
         ->assertOk()
         ->assertJson(['ok' => true]);
 
-    expect(TokenCache::getBombPlantedAt($token))->not->toBeNull();
+    expect(IntegrationCache::getBombPlantedAt($integration))->not->toBeNull();
 });
 
 it('processes round ended payload, broadcasts event, and clears cache', function () {
-    $token = CSToken::factory()->create();
+    $integration = Integration::factory()->create();
 
     // Prime cache so we can verify it gets cleared
-    TokenCache::setBombPlantedAt($token);
-    expect(TokenCache::getBombPlantedAt($token))->not->toBeNull();
+    IntegrationCache::setBombPlantedAt($integration);
+    expect(IntegrationCache::getBombPlantedAt($integration))->not->toBeNull();
 
     $payload = array_replace_recursive(validProvider(), [
-        'auth' => ['token' => $token->token],
+        'auth' => ['token' => $integration->token],
         'round' => ['phase' => 'over'],
     ]);
 
@@ -78,5 +78,5 @@ it('processes round ended payload, broadcasts event, and clears cache', function
         ->assertOk()
         ->assertJson(['ok' => true]);
 
-    expect(TokenCache::getBombPlantedAt($token))->toBeNull();
+    expect(IntegrationCache::getBombPlantedAt($integration))->toBeNull();
 });

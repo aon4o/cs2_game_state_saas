@@ -7,14 +7,14 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class CSTokenRequest extends FormRequest
+class IntegrationRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return $this->route('cs_token')?->user_id === auth()->id() || $this->routeIs('cs_tokens.store');
+        return $this->route('integration')?->user_id === auth()->id() || $this->routeIs('integrations.store');
     }
 
     protected function prepareForValidation(): void

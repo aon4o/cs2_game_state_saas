@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-use App\Models\CSToken;
+use App\Models\Integration;
 use App\Models\User;
 
 it('forbids guests from authenticating to presence integration channels', function () {
-    $token = CSToken::factory()->create();
+    $integration = Integration::factory()->create();
 
     $this->post('/broadcasting/auth', [
-        'channel_name' => tokenPresenceChannel($token->token),
+        'channel_name' => tokenPresenceChannel($integration->token),
         'socket_id' => '123.456',
     ])->assertForbidden();
 });
 
-it('denies authentication when the token does not exist', function () {
+it('denies authentication when the integration does not exist', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)
@@ -25,14 +25,14 @@ it('denies authentication when the token does not exist', function () {
         ->assertForbidden();
 });
 
-it('denies authentication when the token belongs to a different user', function () {
+it('denies authentication when the integration belongs to a different user', function () {
     $owner = User::factory()->create();
     $other = User::factory()->create();
-    $token = CSToken::factory()->for($owner)->create();
+    $integration = Integration::factory()->for($owner)->create();
 
     $this->actingAs($other)
         ->post('/broadcasting/auth', [
-            'channel_name' => tokenPresenceChannel($token->token),
+            'channel_name' => tokenPresenceChannel($integration->token),
             'socket_id' => '123.456',
         ])
         ->assertForbidden();
@@ -40,11 +40,11 @@ it('denies authentication when the token belongs to a different user', function 
 
 it('authorizes authentication and returns presence data for the owner', function () {
     $user = User::factory()->create();
-    $token = CSToken::factory()->for($user)->create();
+    $integration = Integration::factory()->for($user)->create();
 
     $response = $this->actingAs($user)
         ->post('/broadcasting/auth', [
-            'channel_name' => tokenPresenceChannel($token->token),
+            'channel_name' => tokenPresenceChannel($integration->token),
             'socket_id' => '123.456',
         ]);
 

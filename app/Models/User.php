@@ -70,12 +70,12 @@ class User extends Authenticatable
     public function avatar(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->social_auth->steam->avatar,
+            get: fn () => $this->social_auth?->steam?->avatar,
         );
     }
 
-    public function tokens(): HasMany
+    public function integrations(): HasMany
     {
-        return $this->hasMany(CSToken::class);
+        return $this->hasMany(Integration::class);
     }
 }

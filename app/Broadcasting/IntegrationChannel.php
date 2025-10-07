@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Broadcasting;
 
-use App\Models\CSToken;
+use App\Models\Integration;
 use App\Models\User;
 
 class IntegrationChannel
@@ -18,7 +18,7 @@ class IntegrationChannel
      */
     public function join(User $user, string $token): array|bool
     {
-        $token = CSToken::where('token', $token)->first();
+        $token = Integration::firstWhere('token', $token);
 
         if (! $token) {
             return false;

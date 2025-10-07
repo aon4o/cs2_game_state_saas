@@ -9,10 +9,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import ScrollArea from '@/components/ui/ScrollArea.vue';
 import { ref } from 'vue';
-import CsTokenSocket from '@/components/CsTokenSocket.vue';
+import IntegrationSocket from '@/components/IntegrationSocket.vue';
 
 const props = defineProps<{
-    cs_tokens: Array<{
+    integrations: Array<{
         id: number;
         name: string;
         token: string;
@@ -27,7 +27,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     }
 ];
 
-const activeTokenId = ref<number | null>(props.cs_tokens?.[0]?.id ?? null);
+const activeTokenId = ref<number | null>(props.integrations?.[0]?.id ?? null);
 const manualToken = ref<string>('');
 const manualActiveToken = ref<null | { id: number; name: string; token: string; public: boolean }>(null);
 
@@ -67,7 +67,7 @@ const useManualToken = (): void => {
     activeTokenId.value = null; // ensure manual takes precedence
 };
 
-const activeToken = () => manualActiveToken.value || props.cs_tokens.find(t => t.id === activeTokenId.value) || null;
+const activeIntegration = () => manualActiveToken.value || props.integrations.find(t => t.id === activeTokenId.value) || null;
 </script>
 
 <template>
@@ -87,12 +87,13 @@ const activeToken = () => manualActiveToken.value || props.cs_tokens.find(t => t
                     class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border p-4 flex h-full min-h-0 flex-col"
                 >
                     <h3 class="mb-2 text-sm font-medium">Your Integrations</h3>
-                    <div v-if="!props.cs_tokens || props.cs_tokens.length === 0" class="text-sm text-muted-foreground">
+                    <div v-if="!props.integrations || props.integrations.length === 0"
+                         class="text-sm text-muted-foreground">
                         No tokens yet.
                     </div>
                     <ScrollArea v-else class="flex-1 min-h-0 pr-1">
                         <ul class="flex flex-col gap-2">
-                            <li v-for="t in props.cs_tokens" :key="t.id"
+                            <li v-for="t in props.integrations" :key="t.id"
                                 class="flex items-center justify-between gap-2">
                                 <div class="truncate text-sm">{{ t.name }}</div>
                                 <div class="flex items-center gap-2">
@@ -123,17 +124,17 @@ const activeToken = () => manualActiveToken.value || props.cs_tokens.find(t => t
                 <div
                     class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
                 >
-                    <IntegrationCounters :cs-tokens="props.cs_tokens" />
+                    <IntegrationCounters :integrations="props.integrations" />
                 </div>
             </div>
             <div
                 class="relative min-h-[100vh] flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border p-4"
             >
-                <template v-if="activeToken()">
-                    <CsTokenSocket
-                        v-if="activeToken()"
-                        :key="activeToken()?.id"
-                        :token="activeToken()"
+                <template v-if="activeIntegration()">
+                    <IntegrationSocket
+                        v-if="activeIntegration()"
+                        :key="activeIntegration()?.id"
+                        :integration="activeIntegration()"
                     />
                 </template>
                 <template v-else>

@@ -12,7 +12,7 @@ import {
     SidebarMenuItem
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
-import cs_tokens from '@/routes/cs_tokens';
+import integrations from '@/routes/integrations';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { BookOpen, Folder, Key, LayoutGrid } from 'lucide-vue-next';
@@ -25,7 +25,7 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid
     }, {
         title: 'Integrations',
-        href: cs_tokens.index(),
+        href: integrations.index(),
         icon: Key
     }
 ];

@@ -2,11 +2,11 @@
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
-import { computed, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { CheckCircle } from 'lucide-vue-next';
 
 const props = defineProps<{
-    csToken: {
+    integration: {
         id: number;
         name: string;
         token: string;
@@ -30,8 +30,6 @@ const options = [
 
 type OptionKey = typeof options[number]['key'];
 
-import { reactive } from 'vue';
-
 const selected = reactive<Record<OptionKey, boolean>>({
     map_round_wins: true,
     map: true,
@@ -46,7 +44,7 @@ const selected = reactive<Record<OptionKey, boolean>>({
 const origin = typeof window !== 'undefined' ? window.location.origin : '';
 
 const cfgFileName = computed(() => {
-    const slug = props.csToken.name
+    const slug = props.integration.name
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '_')
         .replace(/^_+|_+$/g, '');
@@ -59,7 +57,7 @@ const configText = computed(() => {
         .join('\n');
 
     return `
-"${props.csToken.name}"
+"${props.integration.name}"
 {
     "uri" "${origin}/events"
     "timeout" "5.0"
@@ -68,7 +66,7 @@ const configText = computed(() => {
     "heartbeat" "30.0"
     "auth"
     {
-        "token" "${props.csToken.token}"
+        "token" "${props.integration.token}"
     }
     "data"
     {
@@ -130,8 +128,10 @@ const prev = () => {
         <h2 class="text-lg font-semibold">Integration instructions</h2>
 
         <!-- Start Screen -->
-        <div v-if="!started" class="rounded-xl border border-sidebar-border/70 p-6 text-center dark:border-sidebar-border">
-            <p class="mb-4 text-sm text-muted-foreground">Follow a short, guided tutorial to set up your game integration.</p>
+        <div v-if="!started"
+             class="rounded-xl border border-sidebar-border/70 p-6 text-center dark:border-sidebar-border">
+            <p class="mb-4 text-sm text-muted-foreground">Follow a short, guided tutorial to set up your game
+                integration.</p>
             <Button @click="start">Start</Button>
         </div>
 
@@ -141,15 +141,22 @@ const prev = () => {
                 <!-- Step 1 -->
                 <li v-if="step === 1" class="rounded-xl border border-sidebar-border/70 p-4 dark:border-sidebar-border">
                     <div class="flex items-start gap-3">
-                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">1</div>
+                        <div
+                            class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">
+                            1
+                        </div>
                         <div class="w-full">
                             <div class="font-medium">Create a config file</div>
                             <div class="mt-2 rounded-md border bg-muted/50 p-3">
                                 <div class="flex items-center justify-between gap-3">
                                     <code class="font-mono text-base sm:text-lg">{{ cfgFileName }}</code>
-                                    <Button size="sm" variant="outline" @click="copyFileName">{{ copiedName ? 'Copied' : 'Copy' }}</Button>
+                                    <Button size="sm" variant="outline" @click="copyFileName">
+                                        {{ copiedName ? 'Copied' : 'Copy' }}
+                                    </Button>
                                 </div>
-                                <div class="mt-1 text-xs text-muted-foreground">Place this file in your game's cfg folder.</div>
+                                <div class="mt-1 text-xs text-muted-foreground">Place this file in your game's cfg
+                                    folder.
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -158,7 +165,10 @@ const prev = () => {
                 <!-- Step 2 -->
                 <li v-if="step === 2" class="rounded-xl border border-sidebar-border/70 p-4 dark:border-sidebar-border">
                     <div class="flex items-start gap-3">
-                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">2</div>
+                        <div
+                            class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">
+                            2
+                        </div>
                         <div class="w-full">
                             <div class="mb-3 font-medium">Choose what data to send and paste this into the file</div>
 
@@ -175,7 +185,9 @@ const prev = () => {
                             <div class="mt-6">
                                 <div class="mb-2 flex items-center justify-between">
                                     <div class="text-sm text-muted-foreground">Game State Integration config</div>
-                                    <Button size="sm" variant="outline" @click="copyConfig">{{ copied ? 'Copied' : 'Copy' }}</Button>
+                                    <Button size="sm" variant="outline" @click="copyConfig">
+                                        {{ copied ? 'Copied' : 'Copy' }}
+                                    </Button>
                                 </div>
                                 <pre class="max-h-[420px] overflow-auto rounded-md bg-muted p-3 text-sm">
                                     <code>{{ configText }}</code>
@@ -188,10 +200,15 @@ const prev = () => {
                 <!-- Step 3 -->
                 <li v-if="step === 3" class="rounded-xl border border-sidebar-border/70 p-4 dark:border-sidebar-border">
                     <div class="flex items-start gap-3">
-                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">3</div>
+                        <div
+                            class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">
+                            3
+                        </div>
                         <div>
                             <div class="font-medium">Restart your game</div>
-                            <div class="text-sm text-muted-foreground">Launch or restart Counter-Strike to load the new integration.</div>
+                            <div class="text-sm text-muted-foreground">Launch or restart Counter-Strike to load the new
+                                integration.
+                            </div>
                         </div>
                     </div>
                 </li>
@@ -199,13 +216,18 @@ const prev = () => {
                 <!-- Step 4 -->
                 <li v-if="step === 4" class="rounded-xl border border-sidebar-border/70 p-4 dark:border-sidebar-border">
                     <div class="flex items-start gap-3">
-                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">4</div>
+                        <div
+                            class="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-sm font-semibold">
+                            4
+                        </div>
                         <div class="w-full text-center">
                             <div class="font-medium">Done</div>
                             <div class="my-4 flex items-center justify-center">
                                 <CheckCircle class="h-16 w-16 text-green-600" aria-label="Completed" />
                             </div>
-                            <div class="text-sm text-muted-foreground">You should start seeing events when you join a match.</div>
+                            <div class="text-sm text-muted-foreground">You should start seeing events when you join a
+                                match.
+                            </div>
                         </div>
                     </div>
                 </li>

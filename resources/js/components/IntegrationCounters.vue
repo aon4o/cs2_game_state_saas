@@ -2,15 +2,15 @@
 import { computed } from 'vue';
 
 const props = defineProps<{
-    csTokens: Array<{
+    integrations: Array<{
         id: number
         public: boolean
     }>
 }>();
 
-const total = computed(() => props.csTokens?.length ?? 0);
-const publicCount = computed(() => props.csTokens?.filter(t => t.public).length ?? 0);
-const privateCount = computed(() => props.csTokens?.filter(t => !t.public).length ?? 0);
+const total = computed(() => props.integrations?.length ?? 0);
+const publicCount = computed(() => props.integrations?.filter(t => t.public).length ?? 0);
+const privateCount = computed(() => props.integrations?.filter(t => !t.public).length ?? 0);
 </script>
 
 <template>

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\CSToken;
+use App\Models\Integration;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -30,11 +30,11 @@ class DatabaseSeeder extends Seeder
             'password' => 'password',
         ]);
 
-        CSToken::factory()->create([
+        Integration::factory()->create([
             'user_id' => $admin->id,
         ]);
 
-        CSToken::factory()->create([
+        Integration::factory()->create([
             'user_id' => $client->id,
         ]);
     }
