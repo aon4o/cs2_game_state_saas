@@ -46,9 +46,7 @@ it('dispatches BombPlanted when bomb is planted', function () {
 
     IntegrationEvent::determineAndDispatch($request, $integration);
 
-    EventFacade::assertDispatched(BombPlanted::class, function (BombPlanted $event) use ($integration) {
-        return $event->integration->is($integration);
-    });
+    EventFacade::assertDispatched(BombPlanted::class, fn (BombPlanted $event) => $event->integration->is($integration));
 });
 
 it('dispatches RoundEnded when round is over', function () {
@@ -62,9 +60,7 @@ it('dispatches RoundEnded when round is over', function () {
 
     IntegrationEvent::determineAndDispatch($request, $integration);
 
-    EventFacade::assertDispatched(RoundEnded::class, function (RoundEnded $event) use ($integration) {
-        return $event->integration->is($integration);
-    });
+    EventFacade::assertDispatched(RoundEnded::class, fn (RoundEnded $event) => $event->integration->is($integration));
 });
 
 it('does nothing when no known event detected', function () {
