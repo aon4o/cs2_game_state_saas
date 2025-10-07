@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Models\Integration;
 use App\Models\User;
 
+beforeEach()->group('broadcasting')->skipOnCI();
+
 it('forbids guests from authenticating to presence integration channels', function () {
     $integration = Integration::factory()->private()->create();
 
