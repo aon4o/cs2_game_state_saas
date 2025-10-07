@@ -6,9 +6,9 @@ use App\Models\Integration;
 use App\Models\User;
 
 it('forbids guests from authenticating to presence integration channels', function () {
-    $integration = Integration::factory()->create();
+    $integration = Integration::factory()->private()->create();
 
-    $this->actingAsGuest()->post('/broadcasting/auth', [
+    $this->post('/broadcasting/auth', [
         'channel_name' => tokenPresenceChannel($integration->token),
         'socket_id' => '123.456',
     ])->assertForbidden();

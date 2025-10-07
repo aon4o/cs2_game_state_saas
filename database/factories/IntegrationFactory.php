@@ -30,4 +30,28 @@ class IntegrationFactory extends Factory
             'public' => $this->faker->boolean(),
         ];
     }
+
+    /**
+     * Indicate that the integration is public.
+     *
+     * @return static
+     */
+    public function public(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'public' => true,
+        ]);
+    }
+
+    /**
+     * Indicate that the integration is private.
+     *
+     * @return static
+     */
+    public function private(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'public' => false,
+        ]);
+    }
 }

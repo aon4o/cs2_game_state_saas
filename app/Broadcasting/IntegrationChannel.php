@@ -18,16 +18,16 @@ class IntegrationChannel
      */
     public function join(User $user, string $token): array|bool
     {
-        $token = Integration::firstWhere('token', $token);
+        $integration = Integration::firstWhere('token', $token);
 
-        if (! $token) {
+        if (! $integration) {
             return false;
         }
 
-        if ($token->user_id !== $user->id) {
+        if ($integration->user_id !== $user->id) {
             return false;
         }
 
-        return $token->connectionInfo();
+        return $integration->connectionInfo();
     }
 }
