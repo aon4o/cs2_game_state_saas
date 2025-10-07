@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import EmailVerificationNotificationController from '@/actions/App/Http/Controllers/Auth/EmailVerificationNotificationController';
+import EmailVerificationController from '@/actions/App/Http/Controllers/Auth/EmailVerificationController';
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
 import AuthLayout from '@/layouts/AuthLayout.vue';
@@ -28,7 +28,7 @@ defineProps<{
         </div>
 
         <Form
-            v-bind="EmailVerificationNotificationController.store.form()"
+            v-bind="EmailVerificationController.store.form()"
             class="space-y-6 text-center"
             v-slot="{ processing }"
         >
