@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\API;
 
+use Aon4o\Cs2GsiParser\GameState;
 use App\Helpers\IntegrationEvent;
 use App\Http\Requests\API\EventRequest;
 use App\Models\Integration;
@@ -22,7 +23,7 @@ class EventController
             return response()->json(['message' => 'Invalid token'], 401);
         }
 
-        IntegrationEvent::determineAndDispatch($request, $integration);
+        IntegrationEvent::determineAndDispatch(GameState::from($request->toArray()), $integration);
 
         return response()->json(['ok' => true]);
     }

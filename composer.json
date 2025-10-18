@@ -11,6 +11,7 @@
     "require": {
         "php": "^8.4",
         "ext-pdo": "*",
+        "aon4o/cs2-gsi-parser": "dev-main",
         "inertiajs/inertia-laravel": "^2.0",
         "laravel/fortify": "^1.30",
         "laravel/framework": "^12.0",
@@ -97,6 +98,6 @@
             "php-http/discovery": true
         }
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true
 }
